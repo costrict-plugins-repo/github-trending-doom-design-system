@@ -1,0 +1,47 @@
+@use "../../styles/mixins" as *;
+
+@layer doom.components {
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    width: 100%;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .message {
+    font-size: var(--text-xs);
+    font-weight: var(--font-medium, 500);
+  }
+
+  .error {
+    color: var(--error);
+    font-weight: var(--font-bold, 700);
+    text-transform: var(--label-text-transform, uppercase);
+    animation: shake var(--field-error-motion-duration, 0.3s) ease-in-out;
+  }
+
+  .description {
+    color: var(--muted-foreground);
+  }
+
+  @keyframes shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    25% {
+      transform: translateX(calc(var(--space-1) * -1));
+    }
+    75% {
+      transform: translateX(var(--space-1));
+    }
+  }
+}

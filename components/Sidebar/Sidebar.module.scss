@@ -1,0 +1,94 @@
+@use "../../styles/mixins" as *;
+
+@layer doom.components {
+  /**
+   * Root
+   * Inner content wrapper for sidebar content structure
+   */
+  .root {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  /**
+   * Shell
+   * Outer container that reserves layout space in document flow.
+   * Controls responsive widths for normal, collapsed, and rail modes.
+   */
+  .shell {
+    display: none;
+    position: relative;
+
+    @include mq("md") {
+      display: block;
+      height: 100%;
+      width: var(--width-sidebar);
+
+      &.withRail {
+        width: calc(var(--width-sidebar-collapsed) + var(--width-sidebar));
+
+        &.collapsed {
+          width: var(--width-sidebar-collapsed);
+        }
+      }
+
+      &.collapsed:not(.withRail) {
+        width: var(--width-sidebar-collapsed);
+      }
+    }
+  }
+
+  /**
+   * Frame
+   * Visual layer with background, border, and shadow.
+   * Absolutely positioned within shell to enable peek expansion.
+   */
+  .frame {
+    @include mq("md") {
+      display: flex;
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      background-color: var(--surface-navigation, var(--card-bg));
+      color: var(--on-navigation, var(--foreground));
+      border: var(--surface-border-width) solid var(--card-border);
+      @include shadow-directional("right", var(--space-2));
+      border-top-right-radius: var(--radius-md);
+      border-bottom-right-radius: var(--radius-md);
+      overflow: hidden;
+      z-index: var(--z-sidebar);
+
+      &.peeking {
+        width: calc(var(--width-sidebar-collapsed) + var(--width-sidebar));
+        overflow: visible;
+
+        &:not(.withRail) {
+          width: var(--width-sidebar);
+        }
+      }
+    }
+  }
+
+  /**
+   * Panel
+   * Scrollable content area containing Header, Nav, and Footer.
+   * Hidden when collapsed with rail unless peeking.
+   */
+  .panel {
+    flex: 1;
+    overflow-y: auto;
+    background-color: var(--surface-navigation, var(--card-bg));
+    color: var(--on-navigation, var(--foreground));
+    border-top-right-radius: inherit;
+    border-bottom-right-radius: inherit;
+    overflow: hidden;
+
+    &.withRail.collapsed:not(.peeking) {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,81 @@
+@use "../../styles/mixins" as *;
+
+@layer doom.components {
+  .link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+    outline: none;
+
+    &:focus-visible {
+      outline: revert;
+    }
+
+    &.disabled {
+      pointer-events: none;
+      opacity: 0.5;
+      text-decoration: none;
+      cursor: not-allowed;
+    }
+
+    &.default {
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-thickness: var(--space-0\.5);
+      text-underline-offset: var(--space-0\.5);
+
+      &:hover {
+        filter: var(--control-hover-filter, brightness(1.2));
+      }
+
+      &:visited {
+        color: var(--primary-dark, var(--primary));
+        filter: var(--control-hover-filter, brightness(0.8));
+      }
+
+      &:active {
+        filter: var(--control-hover-filter, brightness(0.9));
+      }
+    }
+
+    &.subtle {
+      color: var(--muted-foreground);
+      font-size: var(--text-sm);
+      text-transform: var(--control-text-transform, uppercase);
+      letter-spacing: var(--control-letter-spacing, 0.05em);
+
+      &:hover {
+        color: var(--foreground);
+        text-decoration: underline;
+      }
+    }
+
+    &.button {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border: var(--control-border-width, var(--surface-border-width)) solid
+        var(--card-border);
+      border-radius: var(--control-radius, var(--radius-md));
+      padding: var(--space-3) var(--space-6);
+      text-transform: var(--control-text-transform, uppercase);
+      letter-spacing: var(--control-letter-spacing, 0.05em);
+      box-shadow: var(--control-shadow, var(--shadow-md));
+      font-size: var(--text-xs);
+
+      @include hover;
+
+      &:hover {
+        filter: var(--control-hover-filter, brightness(1.1));
+      }
+
+      &:active {
+        transform: translate(0, 0);
+        box-shadow: none;
+      }
+    }
+  }
+}

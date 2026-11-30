@@ -1,0 +1,38 @@
+@use "../../../../styles/mixins" as *;
+
+@layer doom.components {
+  .legend {
+    align-items: center;
+    justify-content: flex-start;
+
+    &.legendBottom {
+      justify-content: center;
+    }
+  }
+
+  .legendItem {
+    align-items: center;
+  }
+
+  .legendDot {
+    width: var(--space-4);
+    height: var(--space-2);
+    border-radius: var(--surface-radius, var(--radius-md));
+    flex-shrink: 0;
+    border: var(--surface-border-width) solid var(--border-strong);
+  }
+
+  .legendLabel {
+    color: var(--foreground);
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .legendVertical {
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-2);
+  }
+}

@@ -1,0 +1,54 @@
+@use "../../../../styles/mixins" as *;
+
+@layer doom.components {
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background-color: var(
+      --overlay-color,
+      rgba(0, 0, 0, var(--overlay-opacity))
+    );
+    backdrop-filter: blur(var(--blur-standard));
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--duration-normal) var(--ease-in-out),
+      visibility var(--duration-normal) var(--ease-in-out);
+    pointer-events: none;
+    z-index: var(--z-overlay);
+
+    &.isOpen {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+  }
+
+  .mobilePanel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--width-sidebar);
+    max-width: 85vw;
+    background-color: var(--surface-navigation, var(--card-bg));
+    color: var(--on-navigation, var(--foreground));
+    z-index: var(--z-drawer);
+    transform: translateX(calc(-100% - 1.25rem));
+    transition:
+      transform var(--duration-normal) var(--ease-in-out),
+      visibility var(--duration-normal) var(--ease-in-out);
+    visibility: hidden;
+    border-right: var(--surface-border-width) solid var(--card-border);
+
+    @include shadow-directional("right", var(--space-2));
+
+    border-top-right-radius: var(--radius-md);
+    border-bottom-right-radius: var(--radius-md);
+
+    &.isOpen {
+      visibility: visible;
+      transform: translateX(0);
+    }
+  }
+}

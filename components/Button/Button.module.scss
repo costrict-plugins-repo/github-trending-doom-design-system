@@ -1,0 +1,150 @@
+@use "../../styles/mixins" as *;
+
+@layer doom.components {
+  .button {
+    --btn-focus-border: var(--primary);
+    --btn-focus-shadow: var(--shadow-primary);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--control-font-weight, 700);
+    text-transform: var(--control-text-transform, uppercase);
+    letter-spacing: var(--control-letter-spacing, 0.05em);
+    cursor: pointer;
+    background-color: var(--card-bg);
+    color: var(--foreground);
+    position: relative;
+
+    @include control;
+    @include hover;
+    @include focus;
+    @include press;
+
+    &:focus-visible {
+      border-color: var(--btn-focus-border);
+    }
+
+    &:disabled {
+      @include disabled-state;
+      transform: none;
+      box-shadow: var(--control-shadow, var(--shadow-md));
+    }
+  }
+
+  .label {
+    display: inline-flex;
+    align-items: inherit;
+    justify-content: inherit;
+    gap: inherit;
+    min-inline-size: 0;
+  }
+
+  /* Variants */
+  .primary {
+    --btn-focus-border: var(--card-border);
+    --btn-focus-shadow: var(--shadow-base);
+
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    border-color: var(--border-strong);
+
+    &:hover:not(:disabled) {
+      filter: var(--control-hover-filter, brightness(1.1));
+    }
+  }
+
+  .secondary {
+    --btn-focus-border: var(--card-border);
+    --btn-focus-shadow: var(--shadow-base);
+
+    background-color: var(--secondary);
+    color: var(--secondary-foreground);
+    border-color: var(--border-strong);
+
+    &:hover:not(:disabled) {
+      filter: var(--control-hover-filter, brightness(1.1));
+    }
+  }
+
+  .success {
+    --btn-focus-border: var(--card-border);
+    --btn-focus-shadow: var(--shadow-base);
+
+    background-color: var(--success);
+    color: var(--success-foreground);
+    border-color: var(--border-strong);
+
+    &:hover:not(:disabled) {
+      filter: var(--control-hover-filter, brightness(1.1));
+    }
+  }
+
+  .danger {
+    --btn-focus-border: var(--card-border);
+    --btn-focus-shadow: var(--shadow-base);
+
+    background-color: var(--error);
+    color: var(--error-foreground);
+    border-color: var(--border-strong);
+
+    &:hover:not(:disabled) {
+      filter: var(--control-hover-filter, brightness(1.1));
+    }
+  }
+
+  .outline {
+    background-color: transparent;
+    border-color: currentColor;
+  }
+
+  .ghost {
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+
+    &:hover:not(:disabled),
+    &:focus-visible:not(:disabled) {
+      background-color: color-mix(in srgb, var(--primary), transparent 90%);
+      color: var(--primary);
+      transform: none;
+      box-shadow: none;
+      border-color: transparent;
+      outline: var(--control-focus-outline, none);
+      outline-offset: var(--control-focus-outline-offset, 0px);
+    }
+
+    &:hover:not(:focus-visible) {
+      outline: none;
+    }
+
+    &:disabled {
+      box-shadow: none;
+    }
+
+    &:active {
+      transform: var(--control-ghost-press-transform, scale(0.95));
+      transition: none;
+    }
+  }
+
+  /* Sizes */
+  .sm {
+    @include control-sm;
+  }
+
+  .lg {
+    @include control-lg;
+  }
+
+  /* Loading State */
+  .loading {
+    cursor: wait;
+    opacity: 0.8;
+    pointer-events: none;
+  }
+
+  .spinnerIcon {
+    margin-right: var(--space-2);
+  }
+}

@@ -1,0 +1,92 @@
+@use "../../styles/mixins" as *;
+
+@layer doom.components {
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .itemLabel {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    cursor: pointer;
+    position: relative;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--control-radius, var(--radius-md));
+    transition: all 0.15s ease;
+    opacity: 1;
+
+    &:hover:not([aria-disabled="true"]) {
+      background-color: var(--muted);
+      background-color: color-mix(in srgb, var(--primary) 8%, transparent);
+    }
+
+    &.disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  .radioCircle {
+    width: var(--toggle-size);
+    height: var(--toggle-size);
+    border: var(--control-border-width, var(--surface-border-width)) solid
+      var(--foreground);
+    border-radius: 50%;
+    background: var(--background);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-shrink: 0;
+    position: relative;
+
+    &.checked {
+      border-color: var(--primary);
+      background: var(--primary);
+      box-shadow: 0 0 0 var(--space-1)
+        color-mix(in srgb, var(--primary) 15%, transparent);
+    }
+  }
+
+  .innerDot {
+    width: var(--space-3);
+    height: var(--space-3);
+    background: var(--primary-foreground);
+    border-radius: 50%;
+    transform: scale(1);
+    animation: radioScale 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  @keyframes radioScale {
+    from {
+      transform: scale(0);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  .hiddenInput {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+
+    &:focus-visible ~ .radioCircle {
+      outline: var(--outline-width) solid var(--primary);
+      outline-offset: var(--outline-offset);
+    }
+  }
+
+  .labelText {
+    font-family: var(--font-body);
+    font-weight: var(--font-medium, 500);
+    font-size: var(--text-base);
+    color: var(--foreground);
+    user-select: none;
+  }
+}

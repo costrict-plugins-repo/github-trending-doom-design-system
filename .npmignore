@@ -1,0 +1,18 @@
+# Plugin files — not for npm consumers
+agents/
+hooks/
+commands/
+skills/
+.claude/
+.claude-plugin/
+CLAUDE.md
+docs/
+
+# Dev tooling
+.storybook/
+storybook-static/
+coverage/
+tests/
+vitest.config.ts
+vitest.integration.config.ts
+vitest.setup.ts

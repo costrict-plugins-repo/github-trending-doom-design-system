@@ -1,0 +1,102 @@
+@use "../../styles/mixins" as *;
+
+@layer doom.components {
+  .grid {
+    display: grid;
+  }
+
+  .flex {
+    display: flex;
+  }
+
+  // --- Directions ---
+  .direction-row {
+    flex-direction: row;
+  }
+
+  .direction-column {
+    flex-direction: column;
+  }
+
+  .direction-row-reverse {
+    flex-direction: row-reverse;
+  }
+
+  .direction-column-reverse {
+    flex-direction: column-reverse;
+  }
+
+  // --- Justify Content ---
+  $justify-values:
+    "flex-start", "flex-end", "center", "space-between", "space-around",
+    "space-evenly";
+  @each $val in $justify-values {
+    .justify-#{$val} {
+      justify-content: #{$val};
+    }
+  }
+
+  // --- Align Items ---
+  $align-values: "flex-start", "flex-end", "center", "stretch", "baseline";
+  @each $val in $align-values {
+    .align-#{$val} {
+      align-items: #{$val};
+    }
+  }
+
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+
+    &.sm {
+      max-width: 40rem;
+    }
+    &.md {
+      max-width: 48rem;
+    }
+    &.lg {
+      max-width: 64rem;
+    }
+    &.xl {
+      max-width: 80rem;
+    }
+    &.fluid {
+      max-width: 100%;
+    }
+  }
+
+  .switcher {
+    display: flex;
+
+    &.switch-xxs {
+      @include mq("xxs", "max") {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    &.switch-xs {
+      @include mq("xs", "max") {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    &.switch-sm {
+      @include mq("sm", "max") {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    &.switch-md {
+      @include mq("md", "max") {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  }
+}

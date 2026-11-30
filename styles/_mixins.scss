@@ -1,0 +1,272 @@
+@use "sass:map";
+
+// =============================================================================
+// DOOM DESIGN SYSTEM — MIXINS
+// RULE: Mixins reference ONLY semantic tokens. Never primitives.
+// =============================================================================
+
+// ---------------------------------------------------------------------------
+// CONTROL MIXINS — For interactive elements (Button, Input, Select, etc.)
+// ---------------------------------------------------------------------------
+
+/// Base styles for every interactive control.
+@mixin control {
+  min-height: var(--control-height);
+  height: auto;
+  padding: var(--control-padding-y) var(--control-padding-x);
+  font-size: var(--control-font-size);
+  border: var(--control-border-width, var(--surface-border-width)) solid
+    var(--card-border);
+  border-radius: var(--control-radius);
+  box-shadow: var(--control-shadow, var(--shadow-md));
+  transition-property:
+    transform, box-shadow, color, background-color, border-color;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-in-out);
+  outline: none;
+}
+
+/// Hover lift with shadow grow.
+@mixin hover {
+  &:hover {
+    transform: var(
+      --control-hover-transform,
+      translate(calc(-1 * var(--space-0\.5)), calc(-1 * var(--space-0\.5)))
+    );
+    box-shadow: var(--control-hover-shadow, var(--shadow-lg));
+  }
+}
+
+/// Keyboard focus ring.
+@mixin focus {
+  &:focus-visible {
+    outline: var(--control-focus-outline, none);
+    outline-offset: var(--control-focus-outline-offset, 0px);
+    transform: var(
+      --control-focus-transform,
+      translate(calc(-1 * var(--space-0\.5)), calc(-1 * var(--space-0\.5)))
+    );
+    box-shadow: var(
+      --control-focus-shadow,
+      var(--shadow-offset-xl) var(--shadow-primary)
+    );
+    border-color: var(--primary);
+  }
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+/// Active ring for open/expanded controls (same visual as focus).
+/// Compose with @include focus for controls that need both.
+@mixin active-ring {
+  &[aria-expanded="true"] {
+    outline: var(--control-focus-outline, none);
+    outline-offset: var(--control-focus-outline-offset, 0px);
+    transform: var(
+      --control-focus-transform,
+      translate(calc(-1 * var(--space-0\.5)), calc(-1 * var(--space-0\.5)))
+    );
+    box-shadow: var(
+      --control-focus-shadow,
+      var(--shadow-offset-xl) var(--shadow-primary)
+    );
+    border-color: var(--primary);
+  }
+}
+
+/// Active press state.
+@mixin press {
+  &:active {
+    transition: none;
+    transform: var(
+      --control-press-transform,
+      translate(var(--space-0\.5), var(--space-0\.5))
+    );
+    box-shadow: none;
+  }
+}
+
+/// Error state border and shadow.
+@mixin error {
+  border-color: var(--error);
+  box-shadow: var(
+    --control-error-shadow,
+    var(--shadow-offset-lg) var(--shadow-error)
+  );
+
+  &:focus,
+  &:focus-visible {
+    border-color: var(--error);
+    box-shadow: var(
+      --control-error-focus-shadow,
+      var(--shadow-offset-xl) var(--shadow-error)
+    );
+  }
+}
+
+/// Disabled state with hatched overlay.
+@mixin disabled-state {
+  opacity: var(--control-disabled-opacity, 0.6);
+  cursor: not-allowed;
+  background-image: var(
+    --control-disabled-background,
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 0.625rem,
+      rgba(0, 0, 0, 0.05) 0.625rem,
+      rgba(0, 0, 0, 0.05) 1.25rem
+    )
+  );
+
+  &:hover {
+    transform: none;
+    filter: none;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// SURFACE MIXIN — For containers (Card, Modal, Drawer, Sheet, Page)
+// ---------------------------------------------------------------------------
+
+@mixin surface {
+  padding: var(--surface-padding);
+  border: var(--surface-border-width) solid var(--card-border);
+  border-radius: var(--surface-radius);
+  background: var(--card-bg);
+  box-shadow: var(--surface-shadow, var(--shadow-md));
+}
+
+// ---------------------------------------------------------------------------
+// THEME MIXINS
+// ---------------------------------------------------------------------------
+
+/// Inverts theme for content on primary-colored backgrounds.
+@mixin invert-theme {
+  &:not(:where([data-doom-scope], [data-doom-scope] *)) {
+    --primary: var(--solid-fg);
+    --primary-foreground: var(--solid-bg);
+    --foreground: var(--solid-fg);
+    --muted-foreground: var(--solid-fg);
+  }
+}
+
+/// Applies solid variant styling using subtheme tokens.
+@mixin solid-variant {
+  background-color: var(--solid-bg);
+  color: var(--solid-fg);
+  &:not(:where([data-doom-scope], [data-doom-scope] *)) {
+    --background: var(--solid-bg);
+    --foreground: var(--solid-fg);
+    --muted-foreground: color-mix(in srgb, var(--solid-fg) 70%, transparent);
+    --surface-brand: var(--solid-bg);
+    --surface-brand-foreground: var(--solid-fg);
+    --success: var(--solid-success);
+    --success-foreground: var(--solid-fg);
+    --error: var(--solid-error);
+    --error-foreground: var(--solid-fg);
+    --warning: var(--solid-warning);
+    --warning-foreground: var(--solid-fg);
+    --on-surface: var(--solid-bg);
+    --on-surface-muted: var(--solid-bg);
+    --card-bg: color-mix(in srgb, var(--solid-fg) 95%, var(--solid-bg) 5%);
+    --card-border: var(--solid-fg);
+    --card-foreground: var(--solid-fg);
+    --popover: color-mix(in srgb, var(--solid-fg) 95%, var(--solid-bg) 5%);
+    --popover-foreground: var(--solid-bg);
+    --input: color-mix(in srgb, var(--solid-fg) 95%, var(--solid-bg) 5%);
+    --border-strong: var(--solid-fg);
+    --primary: var(--solid-fg);
+    --primary-foreground: var(--solid-bg);
+    --secondary: color-mix(in srgb, var(--solid-bg) 90%, transparent);
+    --secondary-foreground: var(--solid-fg);
+    --muted: color-mix(in srgb, var(--solid-fg) 20%, transparent);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// SHADOW MIXIN
+// ---------------------------------------------------------------------------
+
+/// Directional hard shadow using shadow scale tokens.
+@mixin shadow-directional(
+  $direction: "standard",
+  $size: var(--space-2),
+  $color: var(--shadow-base)
+) {
+  @if $direction == "standard" {
+    box-shadow: var(
+      --surface-shadow-#{$direction},
+      #{$size} #{$size} 0 0 $color
+    );
+  } @else if $direction == "top" {
+    box-shadow: var(
+      --surface-shadow-#{$direction},
+      #{$size} calc(-1 * #{$size}) 0 0 $color
+    );
+  } @else if $direction == "bottom" {
+    box-shadow: var(
+      --surface-shadow-#{$direction},
+      #{$size} #{$size} 0 0 $color
+    );
+  } @else if $direction == "left" {
+    box-shadow: var(
+      --surface-shadow-#{$direction},
+      calc(-1 * #{$size}) #{$size} 0 0 $color
+    );
+  } @else if $direction == "right" {
+    box-shadow: var(
+      --surface-shadow-#{$direction},
+      #{$size} #{$size} 0 0 $color
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// RESPONSIVE
+// ---------------------------------------------------------------------------
+
+$breakpoints: (
+  "xxs": 360px,
+  "xs": 480px,
+  "sm": 640px,
+  "md": 768px,
+  "lg": 1024px,
+  "xl": 1280px,
+);
+
+@mixin mq($breakpoint, $type: "min") {
+  $width: $breakpoint;
+  @if map.has-key($breakpoints, $breakpoint) {
+    $width: map.get($breakpoints, $breakpoint);
+  }
+
+  @media (#{$type}-width: $width) {
+    @content;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// CONTROL SIZE OVERRIDES — Apply as class to override semantic control vars
+// ---------------------------------------------------------------------------
+
+@mixin control-sm {
+  --control-height: var(--size-7);
+  --control-padding-x: var(--space-2);
+  --control-padding-y: var(--space-1);
+  --control-font-size: var(--text-xs);
+  --control-icon-size: var(--size-4);
+  --control-gap: var(--space-1);
+  --control-radius: var(--radius-sm);
+}
+
+@mixin control-lg {
+  --control-height: var(--size-10);
+  --control-padding-x: var(--space-4);
+  --control-padding-y: var(--space-2);
+  --control-font-size: var(--text-base);
+  --control-icon-size: var(--size-5);
+  --control-gap: var(--space-2);
+  --control-radius: var(--radius-md);
+}

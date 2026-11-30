@@ -1,0 +1,142 @@
+@use "../../styles/mixins" as *;
+
+@layer doom.components {
+  .container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    width: 100%;
+    padding: 0 var(--space-3);
+  }
+
+  .labelRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .valueDisplay {
+    background-color: var(--card-bg);
+    padding: var(--space-half) var(--space-2);
+    border: var(--control-border-width, var(--surface-border-width)) solid
+      var(--card-border);
+    border-radius: var(--radius-md);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .trackWrapper {
+    position: relative;
+    width: 100%;
+    height: var(--space-2);
+    overflow: visible;
+  }
+
+  .trackInner {
+    position: absolute;
+    inset: 0;
+    background: var(--card-bg);
+    border: var(--control-border-width, var(--surface-border-width)) solid
+      var(--card-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  .progressFill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: var(--primary);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .rangeInput {
+    appearance: none;
+    -webkit-appearance: none;
+    position: absolute;
+    top: 0;
+    left: calc(var(--toggle-size) / -2);
+    width: calc(100% + var(--toggle-size));
+    height: 100%;
+    background: transparent;
+    cursor: pointer;
+    z-index: 10;
+    margin: 0;
+
+    &::-webkit-slider-runnable-track {
+      width: 100%;
+      height: var(--space-2);
+      background: transparent;
+      border: none;
+    }
+
+    &::-moz-range-track {
+      width: 100%;
+      height: var(--space-2);
+      background: transparent;
+      border: none;
+    }
+
+    &::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: var(--toggle-size);
+      width: var(--toggle-size);
+      background: var(--primary);
+      border: var(--control-border-width, var(--surface-border-width)) solid
+        var(--border-strong);
+      border-radius: 50%;
+      margin-top: calc(-1 * var(--space-1\.5)); /* Center thumb on track */
+      position: relative;
+      z-index: 20;
+    }
+
+    &::-moz-range-thumb {
+      height: var(--toggle-size);
+      width: var(--toggle-size);
+      background: var(--primary);
+      border: var(--control-border-width, var(--surface-border-width)) solid
+        var(--border-strong);
+      border-radius: 50%;
+    }
+
+    &:focus {
+      outline: none;
+    }
+
+    &:focus-visible::-webkit-slider-thumb {
+      outline: var(--surface-border-width) solid var(--foreground);
+      outline-offset: 0.25rem;
+    }
+
+    &:focus-visible::-moz-range-thumb {
+      outline: var(--surface-border-width) solid var(--foreground);
+      outline-offset: 0.25rem;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+
+      &::-webkit-slider-thumb {
+        background: var(--muted);
+        filter: grayscale(1);
+      }
+    }
+  }
+
+  .multiRangeInput {
+    @extend .rangeInput;
+    pointer-events: none !important;
+
+    &::-webkit-slider-thumb {
+      pointer-events: auto !important;
+    }
+
+    &::-moz-range-thumb {
+      pointer-events: auto !important;
+    }
+  }
+}

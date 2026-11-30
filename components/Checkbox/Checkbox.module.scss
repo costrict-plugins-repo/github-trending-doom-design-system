@@ -1,0 +1,71 @@
+@use "../../styles/mixins" as *;
+
+@layer doom.components {
+  .checkboxWrapper {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    cursor: pointer;
+    user-select: none;
+
+    &.disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
+
+  .checkboxInput {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+
+    &:focus-visible + .checkboxDisplay {
+      outline: var(
+        --control-focus-outline,
+        var(--surface-border-width) solid var(--primary)
+      );
+      outline-offset: var(--control-focus-outline-offset, 0px);
+    }
+  }
+
+  .checkboxDisplay {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    width: var(--toggle-size);
+    height: var(--toggle-size);
+
+    background-color: var(--card-bg);
+    color: transparent;
+
+    border: var(--control-border-width, var(--surface-border-width)) solid
+      var(--muted-foreground);
+    border-radius: var(--control-radius, var(--radius-md));
+
+    transition: all var(--duration-fast) var(--ease-in-out);
+
+    .checkboxInput:checked + & {
+      background-color: var(--primary);
+      border-color: var(--card-border);
+
+      color: var(--primary-foreground);
+    }
+  }
+
+  .icon {
+    width: 80%;
+    height: 80%;
+    stroke-width: var(--icon-stroke, 3.5);
+  }
+
+  .labelOverride {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    margin-left: var(--space-1);
+  }
+}

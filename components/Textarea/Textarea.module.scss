@@ -1,0 +1,104 @@
+@use "../../styles/mixins" as *;
+
+@layer doom.components {
+  .container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    width: 100%;
+  }
+
+  .textarea {
+    width: 100%;
+    padding: var(--control-padding-y) var(--control-padding-x);
+    font-size: var(--control-font-size);
+    background: var(--input, var(--card-bg));
+    color: var(--foreground);
+    font-family: inherit;
+    resize: vertical;
+    min-height: 7.5rem;
+    box-sizing: border-box;
+    border: var(--control-border-width, var(--surface-border-width)) solid
+      var(--card-border);
+    border-radius: var(--control-radius);
+    box-shadow: var(--control-shadow, var(--shadow-md));
+    transition: all var(--duration-fast) var(--ease-in-out);
+    outline: none;
+
+    @include focus;
+
+    &::placeholder {
+      color: var(--muted);
+    }
+
+    &.error {
+      @include error;
+    }
+
+    &:disabled {
+      @include disabled-state;
+      box-shadow: none;
+      transform: none;
+      color: var(--muted-foreground);
+
+      &::placeholder {
+        color: var(--muted-foreground);
+      }
+    }
+  }
+
+  /* Sizes */
+  .sm {
+    @include control-sm;
+  }
+
+  .lg {
+    @include control-lg;
+  }
+
+  .bottomRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .messageArea {
+    flex: 1;
+  }
+
+  .helperText {
+    font-size: var(--text-xs);
+    font-weight: var(--font-medium);
+    color: var(--muted-foreground);
+    display: block;
+
+    &.error {
+      color: var(--error);
+      font-weight: var(--font-bold);
+      text-transform: var(--control-text-transform, uppercase);
+      animation: textarea-shake var(--field-error-motion-duration, 0.3s)
+        ease-in-out;
+    }
+
+    @keyframes textarea-shake {
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+      25% {
+        transform: translateX(calc(-1 * var(--space-1)));
+      }
+      75% {
+        transform: translateX(var(--space-1));
+      }
+    }
+  }
+
+  .counter {
+    font-size: var(--text-xs);
+    font-weight: var(--font-medium);
+    color: var(--muted-foreground);
+    white-space: nowrap;
+  }
+}

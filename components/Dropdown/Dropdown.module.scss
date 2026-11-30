@@ -1,0 +1,61 @@
+@use "../../styles/mixins" as *;
+
+@layer doom.components {
+  .menu {
+    background: var(--card-bg);
+    border: var(--surface-border-width) solid var(--primary);
+    border-radius: var(--control-radius);
+    box-shadow: var(--shadow-lg);
+    min-width: 20ch;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-1);
+  }
+
+  .item {
+    text-align: left;
+    padding: var(--control-padding-y) var(--control-padding-x);
+    background: transparent;
+    border: none;
+    color: var(--foreground);
+    cursor: pointer;
+    border-radius: max(
+      0px,
+      calc(var(--control-radius) - var(--surface-border-width) - var(--space-1))
+    );
+    font-size: var(--control-font-size);
+    transition: background-color var(--duration-fast) var(--ease-in-out);
+
+    &:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+    }
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--primary), transparent 85%);
+      color: var(--primary);
+    }
+  }
+
+  .trigger {
+    &[aria-expanded="true"] {
+      transform: var(
+        --control-hover-transform,
+        translate(calc(-1 * var(--space-0\.5)), calc(-1 * var(--space-0\.5)))
+      );
+      box-shadow: var(--shadow-lg);
+      border-color: var(--card-border);
+    }
+  }
+
+  /* Sizes */
+  .sm {
+    @include control-sm;
+  }
+
+  .lg {
+    @include control-lg;
+  }
+}

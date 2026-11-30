@@ -1,0 +1,35 @@
+@use "../../styles/mixins" as *;
+
+@layer doom.components {
+  .container {
+    flex: 1;
+    width: 100%;
+  }
+
+  .default {
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+    padding: 0 var(--space-4) var(--space-4);
+
+    // First child gets header-height zone so titles align with Sidebar header.
+    & > *:first-child {
+      min-height: var(--header-height);
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    @include mq("lg", "max") {
+      width: 95%;
+    }
+  }
+
+  .fullWidth {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+}

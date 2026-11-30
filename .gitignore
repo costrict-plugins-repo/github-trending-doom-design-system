@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing
+coverage/
+.cache/
+
+# Production
+# Production
+dist/
+build/
+out/
+.next/
+
+# Misc
+.DS_Store
+*.pem
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+debug-storybook.log
+
+# Local Env Files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Storybook
+storybook-static/
+
+# Docs (internal specs, not for version control)
+/docs/
+
+# Claude local config / symlinks (user-specific)
+.claude/
+
+# Git worktrees
+.worktrees/
+
+# Editor directories and files
+.idea
+.vscode
+*.suo
+*.ntvs
+*.njsproj
+*.sln
+*.sw?

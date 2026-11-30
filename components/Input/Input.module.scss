@@ -1,0 +1,123 @@
+@use "../../styles/mixins" as *;
+
+@layer doom.components {
+  .container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    width: 100%;
+  }
+
+  .wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+
+  .input {
+    width: 100%;
+    background: var(--input, var(--card-bg));
+    color: var(--foreground);
+    box-sizing: border-box;
+
+    @include control;
+    @include focus;
+
+    &::placeholder {
+      color: var(--muted);
+    }
+
+    &.error {
+      @include error;
+    }
+
+    &:disabled {
+      @include disabled-state;
+      box-shadow: none;
+      transform: none;
+      color: var(--muted-foreground);
+
+      &::placeholder {
+        color: var(--muted-foreground);
+      }
+    }
+
+    &.hasStartAdornment {
+      padding-left: var(--space-8);
+    }
+
+    &.hasEndAdornment {
+      padding-right: var(--space-8);
+    }
+  }
+
+  .sm {
+    @include control-sm;
+  }
+
+  .lg {
+    @include control-lg;
+  }
+
+  .adornment {
+    position: absolute;
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    z-index: 1;
+
+    &.start {
+      left: var(--space-3);
+    }
+
+    &.end {
+      right: var(--space-3);
+    }
+  }
+
+  .bottomRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .messageArea {
+    flex: 1;
+  }
+
+  .helperText {
+    font-size: var(--text-xs);
+    font-weight: var(--font-medium);
+    color: var(--muted-foreground);
+    display: block;
+
+    &.error {
+      color: var(--error);
+      font-weight: var(--font-bold);
+      text-transform: var(--control-text-transform, uppercase);
+      animation: input-shake var(--field-error-motion-duration, 0.3s)
+        ease-in-out;
+    }
+
+    @keyframes input-shake {
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+      25% {
+        transform: translateX(calc(-1 * var(--space-1)));
+      }
+      75% {
+        transform: translateX(var(--space-1));
+      }
+    }
+  }
+
+  .counter {
+    font-size: var(--text-xs);
+    font-weight: var(--font-medium);
+    color: var(--muted-foreground);
+    white-space: nowrap;
+  }
+}

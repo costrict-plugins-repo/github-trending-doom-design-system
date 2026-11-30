@@ -1,0 +1,50 @@
+@layer doom.reset, doom.utilities, doom.components, doom.theme;
+
+@layer doom.reset {
+  :where([data-doom-component]) {
+    box-sizing: border-box;
+  }
+  :where(button, input, textarea, select)[data-doom-component] {
+    font: inherit;
+  }
+}
+@layer doom.components {
+  :where([data-doom-scope]) {
+    font-family: var(--font-sans, system-ui, sans-serif);
+    color: var(--foreground);
+    font-size: var(--text-base, 1rem);
+    line-height: 1.5;
+  }
+  :where([data-doom-background]) {
+    background: var(--background);
+  }
+  .doom-portal-scope,
+  .doom-legacy-scope {
+    display: contents;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([data-doom-component]),
+  :where([data-doom-component])::before,
+  :where([data-doom-component])::after {
+    // Static final state; completion is handled explicitly by presence owners.
+    animation: none !important;
+    transition-property: color, background-color, border-color, outline-color !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :where([data-doom-component]):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  :where([data-doom-component]):is(
+    :disabled,
+    [aria-disabled="true"],
+    [data-disabled]
+  ) {
+    border-color: GrayText;
+  }
+}

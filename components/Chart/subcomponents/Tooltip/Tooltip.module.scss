@@ -1,0 +1,51 @@
+@use "../../../../styles/mixins" as *;
+
+@layer doom.components {
+  .tooltipWrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: var(--z-tooltip);
+    will-change: transform;
+  }
+
+  .solid {
+    @include solid-variant;
+  }
+
+  .tooltipCard {
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-xs);
+    white-space: nowrap;
+    border-radius: var(--surface-radius, var(--radius-md));
+    box-shadow: var(--surface-shadow, var(--shadow-md));
+  }
+
+  .tooltipLabel {
+    color: var(--muted-foreground);
+    text-transform: var(--label-text-transform, uppercase);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--label-letter-spacing, 0.05em);
+    margin-bottom: var(--space-1);
+  }
+
+  .tooltipList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1, 0.25rem);
+  }
+  .tooltipRow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2, 0.5rem);
+  }
+  .tooltipSwatch {
+    width: var(--space-2, 0.5rem);
+    height: var(--space-2, 0.5rem);
+    border-radius: 50%;
+  }
+  .tooltipSeriesLabel {
+    color: var(--muted-foreground);
+  }
+}

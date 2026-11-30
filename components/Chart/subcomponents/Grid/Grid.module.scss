@@ -1,0 +1,14 @@
+@layer doom.components {
+  .grid {
+    pointer-events: none;
+
+    :global(.tick) line,
+    line {
+      stroke: var(--muted);
+    }
+
+    path {
+      display: none;
+    }
+  }
+}

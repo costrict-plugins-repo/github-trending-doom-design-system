@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false
+  },
+  "exclude": [
+    "node_modules",
+    "dist",
+    "tests",
+    "experiments",
+    "**/*.stories.tsx",
+    "**/*.test.tsx",
+    "**/*.test.ts",
+    "scripts",
+    "components/A2UI/promptUtils.ts",
+    "**/*.test *.ts",
+    "**/*.test *.tsx"
+  ]
+}

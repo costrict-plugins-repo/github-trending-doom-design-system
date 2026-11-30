@@ -1,0 +1,120 @@
+@use "../../styles/mixins" as *;
+
+@layer doom.components {
+  .overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    padding: var(--space-4);
+    color: inherit;
+    background: transparent;
+    overscroll-behavior: contain;
+    &[open] {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    &::backdrop {
+      background: var(--overlay-color, rgba(0, 0, 0, var(--overlay-opacity)));
+      backdrop-filter: blur(var(--blur-standard));
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+  }
+  .contentContainer {
+    width: 100%;
+    max-width: var(--width-modal-md);
+    max-height: 100%;
+    overflow: auto;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .overlay {
+      opacity: 0;
+      transition:
+        opacity var(--duration-normal) var(--ease-out),
+        display var(--duration-normal),
+        overlay var(--duration-normal);
+      transition-behavior: allow-discrete;
+      &[open] {
+        opacity: 1;
+      }
+      &::backdrop { opacity: 0; transition: opacity var(--duration-normal) var(--ease-out), display var(--duration-normal) allow-discrete, overlay var(--duration-normal) allow-discrete; }
+      &[open]::backdrop { opacity: 1; }
+      @starting-style {
+        &[open]::backdrop { opacity: 0; }
+        &[open] {
+          opacity: 0;
+        }
+      }
+    }
+  }
+
+  .modalCard {
+    background-color: var(--surface-brand);
+
+    &.solid {
+      @include solid-variant;
+
+      .header,
+      .body,
+      .footer,
+      .modalContent {
+        background-color: transparent;
+      }
+
+      .closeButton {
+        @include hover;
+        background-color: var(--error);
+        color: var(--error-foreground);
+        border-color: var(--border-strong);
+        box-shadow: var(--surface-shadow, var(--shadow-md));
+      }
+    }
+  }
+
+  .header {
+    padding: var(--surface-padding);
+    background-color: var(--surface-brand);
+    color: var(--surface-brand-foreground);
+    border-bottom: var(--surface-border-width) solid var(--border-strong);
+
+    /* Remap foreground variables so children (like Text) use the correct contrast color */
+    --foreground: var(--surface-brand-foreground);
+    --muted-foreground: var(--surface-brand-foreground);
+  }
+
+  .headerContent {
+    flex: 1;
+    max-width: 85%;
+  }
+
+  .modalContent {
+    background-color: var(--card-bg);
+    padding-top: var(--surface-border-width);
+    margin-top: calc(-1 * var(--surface-border-width));
+  }
+
+  .body {
+    padding: var(--surface-padding);
+    color: var(--foreground);
+    background-color: var(--card-bg);
+    width: 100%;
+  }
+
+  .header + .body {
+    margin-top: calc(-1 * var(--surface-border-width));
+    padding-top: calc(var(--surface-padding) + var(--surface-border-width));
+  }
+
+  .footer {
+    padding: var(--surface-padding);
+    padding-top: 0;
+    background-color: var(--card-bg);
+    width: 100%;
+  }
+}

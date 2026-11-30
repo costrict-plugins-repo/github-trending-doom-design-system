@@ -1,0 +1,19 @@
+@use "../../../../styles/mixins" as *;
+
+@layer doom.components {
+  .header {
+    padding-right: 0;
+    min-width: 0;
+
+    > * {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .subtitle {
+    color: var(--muted-foreground);
+    margin: 0;
+  }
+}

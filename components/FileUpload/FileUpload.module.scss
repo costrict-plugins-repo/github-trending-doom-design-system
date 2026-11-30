@@ -1,0 +1,427 @@
+@use "../../styles/mixins" as *;
+
+@layer doom.components {
+  .window {
+    background-color: var(--card-bg);
+    border: var(--surface-border-width) solid var(--card-border);
+    border-radius: var(--surface-radius, var(--radius-md));
+    box-shadow: var(--surface-shadow, var(--shadow-md));
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    width: 100%;
+    max-width: 100%;
+    min-width: min(18rem, 100%);
+
+    &.disabled {
+      cursor: not-allowed;
+      @include disabled-state;
+
+      * {
+        pointer-events: none;
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 20;
+      }
+    }
+
+    &.void {
+      border-color: transparent;
+      box-shadow: 0 0 0 var(--space-1) var(--foreground);
+      transform: var(--upload-busy-transform, scale(1.01));
+      cursor: wait;
+
+      .header {
+        background-color: var(--upload-busy-background, var(--common-black));
+        color: var(--upload-busy-foreground, var(--background));
+        border-bottom: none;
+
+        & > * {
+          --primary: var(--common-white);
+          --primary-foreground: var(--common-black);
+        }
+      }
+
+      .body {
+        background-color: var(--upload-busy-background, var(--common-black));
+        cursor: wait;
+        margin-top: -1px;
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+
+        // Star layers — 4 pseudo-elements (body::before/after + starField::before/after)
+        // Each layer uses box-shadow for crisp, round dots at any size.
+        // Positions are in px relative to the 200% oversized container.
+        &::before,
+        &::after {
+          content: var(--upload-decoration-content, "");
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 2px;
+          height: 2px;
+          background: transparent;
+          border-radius: 50%;
+          box-shadow:
+            -80px -120px #fff,
+            40px -60px #fff,
+            -150px 80px #fff,
+            120px 40px #fff,
+            -30px -180px #fff,
+            90px 130px #fff,
+            -170px -20px #fff,
+            60px -140px #fff,
+            180px -80px #fff,
+            -100px 160px #fff,
+            140px 100px #fff,
+            -50px -40px #fff,
+            30px 170px #fff,
+            -140px -150px #fff,
+            170px 60px #fff,
+            -60px 100px #fff,
+            100px -170px #fff,
+            -180px 140px #fff,
+            50px 50px #fff,
+            -120px -90px #fff,
+            160px -30px #fff,
+            -20px 130px #fff,
+            80px -100px #fff,
+            -160px 40px #fff;
+          opacity: 0.6;
+          z-index: 0;
+          animation: consume-stars 6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+          pointer-events: none;
+        }
+
+        &::after {
+          box-shadow:
+            -70px -90px #fff,
+            50px -130px #fff,
+            -130px 60px #fff,
+            110px 70px #fff,
+            -20px -160px #fff,
+            80px 150px #fff,
+            -160px -50px #fff,
+            70px -110px #fff,
+            160px -60px #fff,
+            -90px 140px #fff,
+            130px 120px #fff,
+            -40px -30px #fff,
+            20px 160px #fff,
+            -150px -130px #fff,
+            150px 40px #fff,
+            -50px 80px #fff,
+            90px -150px #fff,
+            -170px 120px #fff;
+          animation-name: consume-stars-alt;
+          animation-delay: -3s;
+          opacity: 0.35;
+        }
+
+        .starField {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          z-index: 0;
+          overflow: hidden;
+
+          &::before,
+          &::after {
+            content: var(--upload-decoration-content, "");
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 2px;
+            height: 2px;
+            background: transparent;
+            border-radius: 50%;
+            box-shadow:
+              -95px -105px #fff,
+              55px -75px #fff,
+              -140px 95px #fff,
+              105px 55px #fff,
+              -45px -170px #fff,
+              75px 145px #fff,
+              -155px -35px #fff,
+              45px -125px #fff,
+              165px -70px #fff,
+              -85px 155px #fff,
+              125px 85px #fff,
+              -35px -55px #fff,
+              15px 175px #fff,
+              -125px -140px #fff,
+              155px 50px #fff,
+              -75px 90px #fff,
+              85px -160px #fff,
+              -165px 130px #fff,
+              35px 65px #fff,
+              -110px -80px #fff,
+              145px -15px #fff,
+              -15px 115px #fff,
+              65px -85px #fff,
+              -145px 55px #fff;
+            opacity: 0.5;
+            animation: consume-stars 6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            animation-delay: -1.5s;
+          }
+
+          &::after {
+            box-shadow:
+              -65px -80px #fff,
+              45px -140px #fff,
+              -120px 70px #fff,
+              100px 80px #fff,
+              -35px -150px #fff,
+              70px 160px #fff,
+              -150px -40px #fff,
+              55px -100px #fff,
+              150px -50px #fff,
+              -80px 130px #fff,
+              120px 110px #fff,
+              -55px -45px #fff;
+            animation-name: consume-stars-alt;
+            animation-delay: -4.5s;
+            opacity: 0.3;
+          }
+        }
+      }
+
+      .headerContent,
+      .headerTitle {
+        opacity: var(--upload-busy-label-opacity, 0);
+        visibility: var(--upload-busy-label-visibility, hidden);
+      }
+
+      .voidIconWrapper,
+      .voidText,
+      .secondary,
+      .helperText {
+        opacity: var(--upload-busy-label-opacity, 0);
+        transform: var(--upload-busy-label-transform, scale(0.9));
+        pointer-events: none;
+      }
+    }
+  }
+
+  .header {
+    background-color: var(--doom-base-roles-brand, var(--primary));
+    color: var(--doom-base-roles-on-brand, var(--primary-foreground));
+    padding: var(--space-2) var(--space-4);
+    border-bottom: var(--surface-border-width) solid var(--border-strong);
+    user-select: none;
+    min-height: var(--header-height);
+    transition: all 0.4s ease;
+
+    @include mq("xs", "max") {
+      padding: var(--space-2);
+      min-height: var(--header-height-sm);
+    }
+
+    @include mq("xxs", "max") {
+      padding: var(--space-4);
+    }
+
+    & > * {
+      @include invert-theme;
+    }
+
+    // Text defaults to a foreground token; this title belongs to the header
+    // surface, including its error and disabled foreground/background pair.
+    .headerTitle {
+      color: inherit;
+    }
+
+    &.errorHeader {
+      background-color: var(--error);
+      color: var(--error-foreground);
+    }
+
+    &.disabledHeader {
+      background-color: var(--muted);
+      color: var(--muted-foreground);
+      @include disabled-state;
+      opacity: 1; // Overriding opacity to keep header readable
+    }
+  }
+
+  .headerContent {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .headerTitle {
+    font-family: var(--font-heading);
+    font-weight: var(--font-extrabold, 800);
+    font-size: var(--text-sm);
+    letter-spacing: var(--label-letter-spacing, 0.05em);
+    text-transform: var(--label-text-transform, uppercase);
+    line-height: 1.2;
+    display: block; // Ensures it takes full width of content area
+  }
+
+  .requiredMark {
+    display: inline-flex;
+    vertical-align: middle;
+    margin-left: 0.125rem;
+    color: inherit;
+    transform: translateY(-0.125rem);
+  }
+
+  .body {
+    padding: var(--space-6);
+    background-color: var(--card-bg);
+    min-height: 14rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    position: relative;
+
+    @include mq("sm", "max") {
+      padding: var(--space-4);
+      min-height: 10rem;
+    }
+
+    @include mq("xxs", "max") {
+      padding: var(--space-2) var(--space-4);
+    }
+
+    &.hasFiles {
+      justify-content: flex-start;
+      align-items: stretch;
+      cursor: default;
+    }
+
+    &.dragging,
+    &.error {
+      background-color: var(--surface-accent);
+    }
+  }
+
+  .emptyState {
+    width: 100%;
+    cursor: pointer;
+    outline: none;
+    border-radius: var(--surface-radius, var(--radius-md));
+    transition: background-color 0.2s ease;
+
+    &:focus-visible {
+      box-shadow:
+        0 0 0 var(--space-0\.5) var(--background),
+        0 0 0 var(--space-1) var(--primary);
+    }
+
+    &:hover {
+      .void & {
+        background-color: transparent;
+        cursor: wait;
+      }
+    }
+
+    text-align: center;
+  }
+
+  .voidIconWrapper {
+    transition: all 0.3s ease;
+    padding: var(--space-4);
+    margin-bottom: var(--space-2);
+  }
+
+  .icon {
+    color: var(--muted-foreground);
+    transition: all 0.3s ease;
+
+    @include mq("xs", "max") {
+      width: var(--space-8);
+      height: var(--space-8);
+    }
+  }
+
+  .secondary {
+    color: var(--muted-foreground);
+    opacity: 0.8;
+  }
+
+  .hiddenInput {
+    display: none;
+  }
+
+  .fileList {
+    width: 100%;
+    flex: 1;
+  }
+
+  .removeButton {
+    width: var(--space-8);
+    height: var(--space-8);
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  @keyframes consume-stars {
+    0% {
+      transform: scale(2.5) rotate(0deg);
+      opacity: 0;
+    }
+    5% {
+      opacity: 1;
+    }
+    95% {
+      opacity: 1;
+    }
+    100% {
+      transform: scale(0) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes consume-stars-alt {
+    0% {
+      transform: scale(3) rotate(45deg);
+      opacity: 0;
+    }
+    5% {
+      opacity: 1;
+    }
+    95% {
+      opacity: 1;
+    }
+    100% {
+      transform: scale(0) rotate(405deg);
+      opacity: 0;
+    }
+  }
+
+  .previewWrapper {
+    width: var(--space-16);
+    height: var(--space-16);
+    border-radius: var(--surface-radius, var(--radius-md));
+    overflow: hidden;
+    border: var(--surface-border-width) solid var(--border-strong);
+    position: relative;
+    background: var(--surface-accent);
+    flex-shrink: 0;
+  }
+
+  .previewImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .previewSkeleton {
+    position: absolute;
+    inset: 0;
+  }
+}
